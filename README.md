@@ -38,7 +38,7 @@ The API runs at `http://localhost:4000`.
 
 ## External APIs
 
-Translation uses MyMemory by default, so no API key is required. Its free anonymous tier allows up to 5,000 characters per day, with a 500-byte limit per request; submitted text is sent to MyMemory. To use a keyed LibreTranslate-compatible provider instead, set `TRANSLATION_API_KEY` and optionally `TRANSLATION_API_URL` in the backend environment. The API key is only read by the backend.
+Translation uses MyMemory by default, so no API key is required. Its free anonymous tier allows up to 5,000 characters per day, with a 500-byte limit per request. Setting `MYMEMORY_CONTACT_EMAIL` in the backend environment raises the documented free daily limit to 50,000 characters; this email is sent to MyMemory as contact information. Submitted text is sent to MyMemory. To use a keyed LibreTranslate-compatible provider instead, set `TRANSLATION_API_KEY` and optionally `TRANSLATION_API_URL` in the backend environment. The API key is only read by the backend.
 
 Currency conversion uses ExchangeRate-API's free open endpoint by default, with daily updates and required attribution shown in the UI. Setting `EXCHANGE_RATE_API_KEY` in the backend environment switches to the keyed endpoint.
 

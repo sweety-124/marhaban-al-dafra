@@ -56,9 +56,12 @@ app.post('/api/translate',async(req,res)=>{
     const url=new URL('https://api.mymemory.translated.net/get')
     url.searchParams.set('q',parsed.data.text)
     url.searchParams.set('langpair',`${languageCode(parsed.data.source)}|${languageCode(parsed.data.target)}`)
+    if(process.env.MYMEMORY_CONTACT_EMAIL) url.searchParams.set('de',process.env.MYMEMORY_CONTACT_EMAIL)
     const response=await fetch(url)
+    if(response.status===429) return res.status(429).json({error:'MyMemory has rate-limited translation requests. Try again later or set MYMEMORY_CONTACT_EMAIL on the backend for a higher daily quota.'})
     if(!response.ok) throw new Error(`MyMemory returned ${response.status}`)
     const data=await response.json() as {responseStatus:number;responseDetails?:string;responseData?:{translatedText?:string}}
+    if(data.responseStatus===429) return res.status(429).json({error:'MyMemory has rate-limited translation requests. Try again later or set MYMEMORY_CONTACT_EMAIL on the backend for a higher daily quota.'})
     if(data.responseStatus!==200||!data.responseData?.translatedText) throw new Error(data.responseDetails||'MyMemory could not translate this text')
     res.json({translatedText:data.responseData.translatedText})
   }catch(error:any){res.status(502).json({error:error.message||'Translation provider unavailable'})}
