@@ -1,0 +1,9 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@400;600;700&display=swap');
+
+:root { font-family:'DM Sans','Noto Kufi Arabic',sans-serif; color:#292722; background:#fffcf6; font-synthesis:none; text-rendering:optimizeLegibility; --sand:#f3e9d8; --brown:#60432f; --green:#49664b; --cream:#fffcf6; --terra:#c77b52; --charcoal:#292722; }
+* { box-sizing:border-box; }
+body { margin:0; min-width:320px; min-height:100vh; }
+button,input,select,textarea { font:inherit; }
+button,a { cursor:pointer; }
+a { color:inherit; text-decoration:none; }
+img { display:block; max-width:100%; }

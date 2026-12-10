@@ -1,0 +1,145 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum RoleName {
+  USER
+  OWNER
+  ADMIN
+}
+
+enum ApprovalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String?
+  role      RoleName @default(USER)
+  businesses BusinessProfile[]
+  favourites Favourite[]
+  submissions BusinessSubmission[]
+  reports   Report[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  nameAr    String?
+  businesses BusinessProfile[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BusinessProfile {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  nameAr      String?
+  description String
+  descriptionAr String?
+  status      ApprovalStatus @default(PENDING)
+  ownerId     String
+  owner       User @relation(fields:[ownerId],references:[id])
+  categoryId  String
+  category    Category @relation(fields:[categoryId],references:[id])
+  phone       String?
+  whatsapp    String?
+  images      BusinessImage[]
+  products    Product[]
+  location    BusinessLocation?
+  hours       OpeningHours[]
+  favourites  Favourite[]
+  submissions BusinessSubmission[]
+  reports     Report[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  @@index([name])
+  @@index([status])
+}
+
+model Product {
+  id          String @id @default(cuid())
+  businessId  String
+  business    BusinessProfile @relation(fields:[businessId],references:[id],onDelete:Cascade)
+  name        String
+  nameAr      String?
+  description String?
+  priceAed    Decimal @db.Decimal(10,2)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model BusinessImage {
+  id          String @id @default(cuid())
+  businessId  String
+  business    BusinessProfile @relation(fields:[businessId],references:[id],onDelete:Cascade)
+  url         String
+  altText     String?
+  createdAt   DateTime @default(now())
+}
+
+model BusinessLocation {
+  id          String @id @default(cuid())
+  businessId  String @unique
+  business    BusinessProfile @relation(fields:[businessId],references:[id],onDelete:Cascade)
+  area        String
+  address     String?
+  latitude    Float?
+  longitude   Float?
+  verified    Boolean @default(false)
+}
+
+model OpeningHours {
+  id          String @id @default(cuid())
+  businessId  String
+  business    BusinessProfile @relation(fields:[businessId],references:[id],onDelete:Cascade)
+  dayOfWeek   Int
+  opens       String
+  closes      String
+  closed      Boolean @default(false)
+}
+
+model Favourite {
+  id          String @id @default(cuid())
+  userId      String
+  user        User @relation(fields:[userId],references:[id],onDelete:Cascade)
+  businessId  String
+  business    BusinessProfile @relation(fields:[businessId],references:[id],onDelete:Cascade)
+  createdAt   DateTime @default(now())
+  @@unique([userId,businessId])
+}
+
+model BusinessSubmission {
+  id          String @id @default(cuid())
+  businessId  String
+  business    BusinessProfile @relation(fields:[businessId],references:[id],onDelete:Cascade)
+  submittedBy String
+  submitter   User @relation(fields:[submittedBy],references:[id])
+  status      ApprovalStatus @default(PENDING)
+  rejectionReason String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Report {
+  id          String @id @default(cuid())
+  businessId  String
+  business    BusinessProfile @relation(fields:[businessId],references:[id],onDelete:Cascade)
+  reporterId  String?
+  reporter    User? @relation(fields:[reporterId],references:[id])
+  reason      String
+  status      String @default("OPEN")
+  createdAt   DateTime @default(now())
+}
