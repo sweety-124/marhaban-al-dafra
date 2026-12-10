@@ -38,5 +38,12 @@ footer { background:#3d3328;color:#f7f1e7 }.footer-inner { min-height:210px;disp
 .registration label { min-width:0 }
 .registration input,.registration select,.registration textarea { width:100%;min-width:0;max-width:100% }
 .registration .form-row { min-width:0;grid-template-columns:repeat(2,minmax(0,1fr)) }
+.translation-input { position:relative;min-width:0 }
+.translation-input textarea { display:block;width:100%;box-sizing:border-box;padding-bottom:52px }
+.voice-input { position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:6px;border:0;border-radius:20px;padding:8px 11px;background:var(--sand);color:var(--brown);font:inherit;font-size:13px;cursor:pointer }
+.translation-input[dir=rtl] .voice-input { right:auto;left:12px }
+.voice-input.listening { background:var(--terra);color:white }
+.voice-input:focus-visible { outline:2px solid var(--green);outline-offset:2px }
+.voice-input-error { margin:10px 0 0;color:var(--terra);font-size:14px }
 @media(max-width:680px){.registration .form-row{grid-template-columns:minmax(0,1fr)}}
 .registration select { appearance:none;padding:0 40px 0 12px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23292722' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/16px }
