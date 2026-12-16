@@ -38,7 +38,7 @@ The API runs at `http://localhost:4000`.
 
 ## External APIs
 
-Translation uses MyMemory by default, so no API key is required. Its free anonymous tier allows up to 5,000 characters per day, with a 500-byte limit per request. Setting `MYMEMORY_CONTACT_EMAIL` in the backend environment raises the documented free daily limit to 50,000 characters; this email is sent to MyMemory as contact information. Submitted text is sent to MyMemory. To use a keyed LibreTranslate-compatible provider instead, set `TRANSLATION_API_KEY` and optionally `TRANSLATION_API_URL` in the backend environment. The API key is only read by the backend.
+Translation uses MyMemory by default, so no API key is required. Its free anonymous tier allows up to 5,000 characters per day, with a 500-byte limit per request. Setting `MYMEMORY_CONTACT_EMAIL` in the backend environment raises the documented free daily limit to 50,000 characters; this email is sent to MyMemory as contact information. To use Google's Gemini free tier, set `GEMINI_API_KEY` in the backend environment; create a key in [Google AI Studio](https://aistudio.google.com/apikey). Gemini requests are subject to Google's free-tier quotas and data-use terms. Submitted text is sent to the selected provider. To use a keyed LibreTranslate-compatible provider instead, set `TRANSLATION_API_KEY` and optionally `TRANSLATION_API_URL` in the backend environment. The LibreTranslate-compatible provider takes precedence if both provider keys are set. Provider keys are only read by the backend.
 
 Voice input uses the browser's Web Speech API and requires microphone permission. Browser support and audio processing depend on the browser; use a supported browser such as Chrome or Edge.
 
